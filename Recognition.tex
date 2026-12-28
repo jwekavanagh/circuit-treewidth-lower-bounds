@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,pdfauthor={James W. E. Kavanagh},pdftitle={Circuit Treewidth Lower Bounds for Recognizing Low-Complexity Boolean Functions}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title{\textbf{Circuit Treewidth Lower Bounds for Recognizing Low-Complexity Boolean Functions}}
+\author{James W. E. Kavanagh}
+\date{\small Preprint 1.0.0 \enspace$\cdot$\enspace 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $D=2^n$. A circuit reads a truth table of length $D$ and accepts every table computable with at most $s$ binary gates. We allow arbitrary false positives provided the accepted set $A$ has size at most $2^{(1-\delta)D}$. For fixed $0<\delta<1$ and $s\ge n^2$, we prove a treewidth lower bound of $\Omega_\delta(s\log s)$ with one shared input vertex per position and no size or depth bound. Any prescribed balanced cut can have rank one. We overcome this obstruction by proving $\sum_j h_j\le\log_2|A|+\sum_j\log_2 r_j$, relating the information exposed by successive blocks to their rectangle partition sizes. When $s\log s=o(D)$, exact recognition attains the bound even in pathwidth. If also $\log|A|=o(D)$, almost every prefix cut in every order has log support rank at least $(1-o(1))s\log s$ over every field. We formalize the finite bounds in Lean 4.
+\end{abstract}
+
+\section{Recognition with arbitrary additional acceptances}
+
+Suppose a reader must accept all truth tables with short circuit descriptions. How many other tables must it accept if its computation has small treewidth? This question separates two resources. The number of gates in a description controls which tables must be accepted. The treewidth of the reader controls how it processes those tables.
+
+\paragraph{Conventions.}
+All logarithms are binary. A circuit uses any of the sixteen functions of two ordered Boolean arguments, at unit cost per gate. Operands may coincide. Constants are free, fan-out is unrestricted and the output selects a single uncomplemented wire. A negation can be implemented by a gate. Put
+\[
+ \Y_{n,s}=\{x\in\{0,1\}^{\F^n}: x\text{ is computed by at most }s\text{ gates}\}.
+\]
+The inner circuit starts with the $n$ coordinate functions. The outer circuit is a finite acyclic network with precisely one raw source per address in $\F^n$, any number of fixed Boolean sources, and binary gates as above. Its accepted set is the set of tables giving output one. The graph has a vertex for each source and each gate output. Join each operand vertex to its consumer by an undirected edge, ignoring multiplicity. Include unused vertices and disconnected components. No edge between co-operands is required.
+
+A tree decomposition is a finite tree of bags covering all vertices, with both ends of each edge in some bag and the bags containing each vertex connected. Width is the maximum bag size minus one. Minimize over all decompositions and all outer circuits computing a given predicate $F$ to obtain $\tw(F)$. For $\pw(F)$ require a path. The two optimizations are separate. Treating repeated occurrences of an input as separate leaves tied together only by the semantics would trivialize the question. A disjunction of minterms written as a formula with fresh leaves then has width at most one.
+
+Throughout, $D=2^n$, $s$ is an integer, $S=s\log s$, and the acceptance set $A$ satisfies
+\[
+  \Y_{n,s}\subseteq A\subseteq\{0,1\}^{\F^n},\qquad |A|\le 2^M .
+\]
+We take $M$ integral. Whenever a hypothesis bounds $|A|$ directly, choose $M=\ceil{\log|A|}$. Write $w$ for any width bound on a tree decomposition of the reader.
+
+\begin{theorem}[Acceptance deficit]\label{main}
+Let $n\ge2^{32}$ and $s\ge n^2$. For every positive integer $k$,
+\[
+ D+kM\le kD \quad\Longrightarrow\quad
+ s\ceil{\log s}\le6144\,k^2(w+1).
+\]
+In particular, $|A|\le2^{(1-\delta)D}$ for fixed $0<\delta<1$ implies $w=\Omega_\delta(S)$ for all sufficiently large $n$.
+\end{theorem}
+Indeed, take $k=\ceil{2/\delta}$ and absorb one bit of rounding in $\delta D/2$. The hypothesis concerns a constant deficit in the \emph{logarithm} of the acceptance count. The fraction accepted can be as large as $2^{-\delta D}$, still exponentially small. We do not assume $S=o(D)$ in the finite implication. For very large $s$ the premises may be inconsistent.
+
+\begin{theorem}[Prefix cuts]\label{prefix}
+Let $s\ge n^2$ and $S=o(D)$. For each order of the $D$ coordinates, form the support matrix at each cut between the prefix and suffix, placing ones on the members of $A$.
+\begin{enumerate}
+\item If $M=o(D)$, for every fixed $0<\epsilon<1$ all but $O_\epsilon(M+S)$ cuts have a triangular submatrix with diagonal ones of order at least $2^{(1-\epsilon)S}$, after permuting rows and columns.
+\item If $\log|A|\le(1-\delta)D$, for every fixed $0<\eta<\delta<1$ at least $(\delta-\eta)D$ cuts have such a submatrix of order $2^{\Omega_\eta(S)}$ or larger, eventually.
+\end{enumerate}
+The same lower bounds apply to the rank of any matrix over any field with this support and to the rectangle cover number of the ones.
+\end{theorem}
+The bounds are uniform over orders and eligible sets. We use a lower triangular orientation, so entries above the diagonal vanish. The triangular order is the half-induced matching number of the support~\cite{him}. A triangular matrix with nonzero diagonal is nonsingular. No all-one rectangle can cover two selected diagonal entries. These observations apply separately at each cut, even if the field or weights change.
+
+\paragraph{Why a single cut can fail.}
+Write $Y=\Y_{n,s}$. For any designated partition $P,Q$, take $A=Y|_P\times Y|_Q$, the product of the two projections. Then $Y\subseteq A$, $|A|\le|Y|^2$ and the cut has rank one. The count in Lemma~\ref{count} gives $\log|A|=o(D)$ when $S=o(D)$. The difficulty survives any fixed list of partitions, by taking the product on their common refinement.
+\paragraph{What many cuts reveal.}
+Sample one easy table by encoding independent fair bits. Suppose each of several disjoint blocks $B_j$ reveals $h_j$ of these bits and the ones across $B_j$ versus its complement partition into $r_j$ rectangles. We prove
+\[
+  \sum_j h_j\le \log |A|+\sum_j\log r_j .
+\]
+A bit may count in several blocks. The conditional probabilities of the observed patterns telescope because every step counts completions in the same set $A$. Thus the blocks need no independence. Small separators keep the rectangle counts low, so a reader of small width must accept many tables. For prefix cuts, triangular order plays the role of the rectangle count in this argument.
+
+The fraction in Theorem~\ref{prefix}(2) cannot be increased past $\delta$ in general. Leave the first $f=\floor{(1-\delta)D-\log|Y|}$ positions free and constrain only the suffix to lie in the corresponding projection of $Y$. This respects the budget and all cuts through that free prefix have rank one. Here $f=(1-\delta-o(1))D$.
+
+\paragraph{Antecedents.}
+Li~\cite{li} obtains sharp middle width in every fixed order for exact MCSP with AND, OR and NOT gates at $s=\floor{2^{\mu n}}$, for fixed $0<\mu<1$. We use the same broad idea of packing information into small circuits and distributing it by linear forms. Li also studies restricted schedules and read-once programs~\cite{transfer}. Glinskih and Riazanov~\cite{gr} study size when different computation paths may have different orders. The prefix result here assumes a common order. The treewidth result imposes no schedule.
+
+For exact membership, rank across every balanced cut already suggests a treewidth bound. Amarilli et al.~\cite[Corollary 4.3]{acms} compile to deterministic structured decomposable circuits of size $O(D2^{O(w)})$. Binary gates can be replaced by constant-size gadgets, expanding every bag by a constant factor. The structured rectangle theorem~\cite[Theorem 1]{bs} then bounds rank at a balanced variable-tree cut by this size. Such a cut exists by following larger children until at most two thirds of the leaves remain. A single designated cut, as in the formal quadratic MCSP equality restriction of Artsemyeu~\cite{cut}, has different quantifiers. For arbitrary $A$ even simultaneous rank bounds at several preselected cuts face the product example above.
+
+Cheraghchi et al.~\cite{local} compare acceptance of low-complexity truth tables with acceptance on uniform inputs in their work on local generators. Here it suffices that many blocks together expose enough data bits. We need no indistinguishability guarantee. The local counting argument has a parallel in vertex-cut bounds on realizations of linear codes~\cite{codes}. Our support may be nonlinear. The calculations below concern the joint support of many blocks. They do not claim priority for linear hashing or the use of rectangles. Earlier work by the author concerns formula partitions~\cite{truth} and randomized gate counts at a dense threshold~\cite{dense}. The circuit model, diagram count and lookup construction reuse earlier formal work.
+
+\section{Two ways to count completions}
+Let $A$ be nonempty. For a full word $x\in A$ and a set of coordinates $P$, let $d_P(x)$ count the words of $A$ agreeing with $x$ on $P$. For a disjoint block $B$, put
+\[
+ p_{P,B}(x)=d_{P\cup B}(x)/d_P(x).
+\]
+These are probabilities under uniform choice from $A$ given the observed prefix. We evaluate them on a possibly nonuniform random word $X$ supported on $A$.
+
+\begin{lemma}[Block charge]\label{charge}
+Suppose $X$ is a function of a uniform finite data word. From its restriction to $B$ one can recover $h$ specified independent fair data bits. In either of the following cases $\mathbb E p_{P,B}(X)\le r\,2^{-h}$.
+\begin{enumerate}
+\item Across $B$ versus the rest, the ones are partitioned into $r$ rectangles.
+\item Across $P$ versus the rest, the maximum triangular order is at most $r$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every block pattern has probability at most $2^{-h}$. In the first case write a nonempty rectangle as $U\times V$ with $U$ on $B$. If the observed block is in $U$, the contribution to the numerator is the number of words of $V$ matching the observations on $P$. The denominator is at least $|U|$ times this number. Thus the expected contribution to the ratio is at most $\Pr[X|_B\in U]/|U|\le2^{-h}$.
+
+For the second case regard each nonempty row as a set of suffixes. Scan rows by increasing size, retaining a row when it adds an uncovered suffix. The retained rows and their successive new suffixes give a triangular submatrix. There are at most $r$ retained rows. For any observed row, its suffixes are covered by retained rows of no greater size. Its uniform probability of a block pattern is therefore bounded by the sum of the uniform probabilities of that pattern over all retained rows. For each retained row, averaging its pattern probability over $X$ gives at most $2^{-h}$. This reasoning permits arbitrary dependence between the observed prefix and block.
+\end{proof}
+
+Reveal disjoint blocks in sequence, possibly revealing extra coordinates in between. For each block $P$ is the set revealed just before it. The product of the ratios including all omitted steps down to a complete word is $1/|A|$. Omitting factors can only increase the product. Applying arithmetic--geometric mean over the data words separately for each block gives
+\begin{equation}\label{chargeeq}
+ \sum_j h_j\le M+\sum_j\log r_j .
+\end{equation}
+Indeed the geometric mean of the product is at least $1/|A|$ and at most $\prod_j r_j2^{-h_j}$. Each block uses the same data word. We may first fix an address map and then average~\eqref{chargeeq} over maps.
+
+\section{Rank across a separator}
+For a partition $P,Q$ of the raw inputs, let $M_{P,Q}$ have rows and columns indexed by assignments on the two sides and entries the output bits viewed in a field. A separating set $Z$ allows a side assignment of all vertices extending this partition, with no edge crossing outside $Z$. Vertices in $Z$ may be on either side.
+
+\begin{lemma}\label{sep}
+The accepting pairs partition into at most $4^{|Z|}$ rectangles (products of a row set and a column set). In particular, $\rk M_{P,Q}\le 4^{|Z|}$ over every field. For $D\ge2$ a width-$w$ decomposition gives such a partition with $|P|,|Q|\ge D/3$ and $|Z|\le w+1$.
+\end{lemma}
+\begin{proof}
+Record the bit of each separator vertex and, for each separator gate, the bit on its first pin. Pad the other records by zero. Take two accepting assignments with the same record. Use the first assignment on the left and the second on the right. By induction in topological order, each vertex takes its value from the run on its side. This holds for sources. Outside $Z$ every operand is on the same side or has a common recorded value. At a separator gate, take the run supplying the second pin. The first pin agrees in both runs and the resulting output is common. The new record is unchanged, including the first pins, and the selected output is true. This works in both crossing directions. Thus each nonempty accepting record class is the product of its projections. The classes are disjoint, so their indicator matrices sum to the truth matrix even in positive characteristic.
+
+Mark one containing bag per raw input. Move to a neighboring component containing more than half the marks while possible. No traversed edge can be traversed back, so this stops. Take the stopping bag as $Z$. Every outside vertex occurs in just one remaining tree component, and adjacent outside vertices occur in the same one. Group them accordingly. Each group contains at most half the inputs. Make inputs in $Z$ individual groups. If one group reaches a third, use it. Otherwise accumulate groups until first reaching a third, hence less than two thirds. Put the rest on the other side and assign remaining separator vertices arbitrarily.
+\end{proof}
+
+\begin{proposition}\label{exchange}
+For each $k\ge1$ there is a binary network with a specified separating set of $k+1$ vertices whose cut matrix has rank $4^k$ over every field.
+\end{proposition}
+\begin{proof}
+Supply $x,a\in\F^k$ on the left and $y,b\in\F^k$ on the right. Make $k$ separator gates $z_i=x_i\oplus y_i$. On the left test $z=a$ by bit comparisons and a chain of conjunctions. On the right test $z=b$ likewise. Put the final AND of these tests in the separator. Removing the indicated vertices leaves no crossing edge. Index columns by $(u,b)$ with $y=u\oplus b$, a bijection. Both tests pass exactly when $(x,a)=(u,b)$, so the matrix in this order is the identity.
+\end{proof}
+This concerns the prescribed cut. It gives no lower bound of that order on the minimum over decompositions.
+
+
+\section{Lookup tables inside the gate cap}
+Partition $a+b+c$ linear forms on $\F^n$ into three ordered groups of lengths $a,b,c$. Choose distinct labels within each group, numbering $q\le2^a$, $p\le2^b$, $\ell\le2^c$, respectively. We call the $J=qp\ell$ triples of chosen labels active among the $Q=2^{a+b+c}$ possible outputs. For any setting of $J$ bits we want a table returning the prescribed bit at each active triple.
+\begin{lemma}\label{lookup}
+For positive $q,p,\ell$ this lookup costs at most
+\[
+ (a+b+c)n+2\cdot2^a+2\cdot2^b+2\cdot2^c+(p+1)2^\ell+qp+q .
+\]
+\end{lemma}
+\begin{proof}
+The forms use at most $n$ gates each. Build all equality indicators on a group of length $d$ in at most $2\cdot2^d$ gates by extending every prefix test by both possible next literals. Let $H_j,U_i,L_z$ be the selected indicators. Make every disjunction $W_v=\bigvee_{z:v_z=1} L_z$ by starting from false and doubling the list with each new literal. This costs fewer than $2^\ell$ gates. Store every $U_i\land W_v$ for another $p2^\ell$ gates. With data words $v_{ji}$ output
+\[
+ \bigvee_{j=1}^q\left(H_j\land\bigvee_{i=1}^p(U_i\land W_{v_{ji}})\right).
+\]
+This last step uses $qp+q-1$ gates. At the triple $(j,i,z)$ the output is precisely bit $z$ of $v_{ji}$.
+\end{proof}
+
+\begin{lemma}[Two scales]\label{scale}
+For $n\ge2^{32}$ and $s\ge n^2$ the following choices fit within $s$ gates.
+\begin{enumerate}
+\item A full lookup, $J=Q\ge s\ceil{\log s}/64$.
+\item For every integer $n\le r$ with $r^2\le s$, set $t=\ceil{\log(r^2)}$ and $b=\ceil{\log t}$. A lookup with $Q\le4r^2t$ and $J\ge(t-26-2b)r^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first claim let $t=\ceil{\log s}$, $a=t-4$, $b=0$, $c=\ceil{\log t}-2$ and use all labels. Then $2^a\in[s/16,s/8]$ and $\ell=2^c\in[t/4,t/2]$. We have $t\ge64$ and $2t^4\le2^t$ by induction from 64. Consequently $t^4\le s$ and $16tn\le s$ since $n\le\sqrt s$. The cost is at most
+\[
+ (a+c)n+4\cdot2^a+2+2\ell+2\cdot2^\ell .
+\]
+The first term is at most $s/8$, the next at most $s/2$, and $2+2\ell\le2+t\le s/8$. Also $2\cdot2^\ell\le2^{t-4}\le s/8$.
+
+For the second claim use the displayed $t,b$ of part 2. Now $t^2\le r$ by the same growth estimate, $t\le 2^b\le2t$ and $2b<t$. Set
+\[
+ a=t-b,\quad c=b,\quad p=2^b,\quad
+ q=\floor{\frac{r^2(t-24)}{pt}},\quad\ell=t-2b .
+\]
+Here $pt\le2r^2$, $1\le q\le2^a$ and $\ell\le p$. We have $Q=2^tp\le4r^2t$. Multiplying all costs except $qp$ by $t$ gives bounds of $2r^2$ for the forms, $4r^2$ for the first decoder, $8r^2$ for the other two, $4r^2$ for the masked words and their disjunction bank, and $r^2$ for the last $q$ gates. These follow from $n\le r$, $2^ap=2^t\le2r^2$, $p^2 2^\ell=2^t$ and $p\ge t$. The total of $19r^2$ fits the reserve of $24r^2$. Rounding loses at most $pt\le2r^2$ in $qpt$, and $2bqp\le2br^2$, giving the claimed $J$.
+\end{proof}
+
+Choose the linear forms independently and uniformly. For distinct positions a single form agrees with probability $1/2$ by toggling a coefficient on which the positions differ. Thus the collision probability is $1/Q$. A block of $m$ positions touching $h$ distinct active labels recovers $h$ independent bits when the data are uniform. In the full case,
+\begin{equation}\label{short}
+ \mathbb E h\ge m-m^2/Q
+\end{equation}
+by charging duplicate visits to ordered distinct colliding pairs. For arbitrary active labels and $m>0$,
+\begin{equation}\label{long}
+ \mathbb E h\ge J-Q^2/m .
+\end{equation}
+To see this, let $d_z$ count hits on label $z$ and $H$ count all occupied labels. Summing $2mQd_z\le m^2+Q^2d_z^2$ over occupied labels yields $2Qm^2\le Hm^2+Q^2\sum_z d_z^2$. The expected sum of squares is at most $m+m^2/Q$. Therefore $\mathbb E H\ge Q-Q^2/m$, and $h\ge H-(Q-J)$. No offset or uniformity of an individual address image is needed.
+
+\section{Treewidth and the acceptance budget}
+A tree decomposition supports repeated splitting with a bound on the \emph{sum} of the separator sizes. For vertex sets $U,Z$ say that $Z$ separates $U$ if every edge between $U$ and its complement meets $Z$. The sets may overlap.
+
+\begin{lemma}\label{pieces}
+For any positive integer $p$, the vertices can be partitioned into pieces $U_j$ containing at most $3p$ raw sources each. Each piece has a separator $Z_j$ and
+\[
+ \sum_j |Z_j|\le 2(w+1)l,\qquad lp\le D ,
+\]
+where $l$ is the number of splits.
+\end{lemma}
+\begin{proof}
+Start with the whole vertex set and the empty separator. If a piece $U$ contains more than $3p$ sources, apply the marked-bag argument of Lemma~\ref{sep} to just these sources in the full decomposition. This gives a set $T$ separated by a bag $B$, with each side containing at least a third of the marked sources. Split $U$ into $U\cap T$ and $U\setminus T$. Given the previous separator $Z$, use respectively
+\[
+ (Z\cap T)\cup B,\qquad (Z\setminus T)\cup B.
+\]
+An edge missing $B$ lies entirely on one side of $T$. If it crosses a new piece on that side, it crosses the old piece and must meet the inherited portion of $Z$. Thus the total separator size increases by at most $2(w+1)$. Each split strictly reduces the number of sources on either branch and every resulting piece has at least $p$ sources. There are $l+1$ final pieces. If no split occurs the claimed bounds hold directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose the full lookup of Lemma~\ref{scale}. For a fixed map all resulting data words give tables in $A$. Reveal the table positions one piece at a time. For a piece with $m_j$ raw vertices, the first part of Lemma~\ref{charge} applies with $r_j=4^{|Z_j|}$ by the accepting record partition of Lemma~\ref{sep}. The previous observations lie outside the current block. Apply~\eqref{chargeeq}, average over maps and use~\eqref{short}. Since $\sum m_j^2\le3pD$,
+\begin{equation}\label{trade}
+ D-\frac{3pD}{Q}\le M+4(w+1)l,\qquad lp\le D .
+\end{equation}
+In particular the relative deficit is at most $3p/Q+4(w+1)/p$ for every positive integer $p$.
+
+If $Q<6k$ then $Q\le96k^2(w+1)$ immediately. Otherwise take $p=\floor{Q/(6k)}$. Then $p\ge Q/(12k)$ and $3p/Q\le1/(2k)$. The assumed deficit of at least $1/k$ implies $p\le8k(w+1)$. In both cases $s\ceil{\log s}\le64Q\le6144k^2(w+1)$.
+\end{proof}
+
+\section{Prefix matrices in every order}
+\begin{proof}[Proof of Theorem~\ref{prefix}]
+Fix the order. A cut at $i$ follows the first $i$ bits, with $0\le i\le D$. For a positive integer $m$, let $T$ be the set of all cuts with $i+m\le D$ at which the triangular order is at most $2^L$, with $L$ a nonnegative integer. Write $u=|T|$. Group cut indices by residue modulo $m$. In each group the blocks of $m$ positions immediately following these cuts are disjoint. Reveal the positions in order, charging each selected block by part 2 of Lemma~\ref{charge}. The earlier positions at that step are exactly the prefix at the chosen cut. Summing~\eqref{chargeeq} over the residue classes gives
+\[
+ \sum_{i\in T} h_i\le uL+mM .
+\]
+Here $h_i$ counts the distinct active labels touched in the next block. The bound holds separately for each map.
+
+For the first claim put $r=\floor{\sqrt s}$, $t=\ceil{\log(r^2)}$ and $b=\ceil{\log t}$. Then $r\ge n$. By Lemma~\ref{scale}(2) and~\eqref{long},
+\begin{equation}\label{prefixfinite}
+ u\left(tr^2-(26+2b)r^2-\frac{(4r^2t)^2}{m}-L\right)\le mM .
+\end{equation}
+Here $tr^2=(1+o(1))S$ and $(26+2b)r^2=o(S)$. Take $L=\ceil{(1-\epsilon)S}$ and $m=\ceil{128S/\epsilon}$. For sufficiently large $n$ the coefficient of $u$ is at least $\epsilon S/2$, including the one-bit rounding allowance. Outside $T$ each nonterminal cut has triangular order greater than $2^L\ge 2^{(1-\epsilon)S}$. The $m$ terminal cuts give a total of $O_\epsilon(M+S)$ possible exceptions.
+
+For the second claim use the full lookup in~\eqref{short}. Then
+\begin{equation}\label{fraction}
+ u(m-m^2/Q-L)\le mM,\qquad Q\ge S/64 .
+\end{equation}
+Take $m=\floor{\eta S/1024}$ and $L=\floor{\eta m/16}$. Eventually $m>0$, $m/Q\le\eta/16$ and $L/m\le\eta/16$. Thus
+\[
+ u\le\frac{(1-\delta)D+1}{1-\eta/8}
+     \le (1-\delta+\eta/2)D
+\]
+for sufficiently large $D$. The terminal $m=o(D)$ cuts fit in the remaining allowance. Since $L=\Omega_\eta(S)$, this proves the second claim.
+\end{proof}
+
+\section{Exact recognition}
+For exact membership, the upper bounds follow by encoding the residual set of compatible tables.
+
+Write $\Y=\Y_{n,s}$.
+\begin{lemma}\label{count}
+For $n+2\le s\le 2^t$, $|\Y|\le 2^{(t+9)s}$.
+\end{lemma}
+\begin{proof}
+Expand each gate into a syntactic term with ordered children, identifying equal terms. Keep the distinct nonleaf terms, closed under taking nonleaf children, and a selected output term or leaf. There are at most $s$ nonleaf terms. Pad to exactly $s$ by adjoining an AND of two copies of a largest term by syntactic size, starting with a constant if necessary. Each new term is strictly larger.
+
+Choose one diagram per table and label the nonleaf terms bijectively by $1,\ldots,s$. Record at each label a gate type and two references, and record the output reference. All $s!$ labelings give distinct descriptions. Indeed recursively unfolding a label recovers its term, even at unused gates, so matching descriptions force matching labels and output functions. With $R=n+s+2\le2s$,
+\[
+ |\Y|s!\le R(16R^2)^s .
+\]
+The product $(s+1)\cdots(2s)$ lies between $s^s$ and $4^s s!$ by the central binomial bound. Hence $|\Y|\le 2s(256s)^s\le 2^{(t+9)s}$, using $2s\le2^s$.
+\end{proof}
+
+\begin{lemma}\label{trie}
+For any set $Y$ of strings on a nonempty finite coordinate set, if $|Y|+1\le 2^k$, then membership in $Y$ has a binary circuit of pathwidth at most $2k+3$ with one raw vertex per coordinate.
+\end{lemma}
+\begin{proof}
+Fix a coordinate order. At a given stage the compatible set consists of all strings in $Y$ agreeing with the input on the coordinates already read. Encode one representative, chosen consistently for each nonempty set, or an empty symbol, in $k$ bits. Equal representatives at the same stage force equal prefixes and hence identical compatible sets. Empty states stay empty. Filtering by the next bit therefore determines the next code from the current code and that bit. At the end test for a nonempty set.
+
+Initialize with constants. Introduce each new raw vertex only at its stage. Compute each new register bit separately as a disjunction of conjunctions testing the old registers and current input. It suffices to enumerate the finitely many attainable patterns making that bit true. For each pattern start with true and conjoin each required literal using one binary gate per step. Accumulate their disjunction starting with false. The output test can be computed the same way.
+
+Append a bag for every new vertex containing that vertex and all retained ones. Keep the old registers, current input, already computed new bits, disjunction accumulator and running conjunction. With the new vertex this uses at most $2k+4$ places. Forget obsolete temporaries immediately and discard the old state and raw bit after the update. All operands occur with their consumer, and each vertex stays for a single interval. The last test needs only the final state and temporaries. No bound on the number of bags is needed.
+\end{proof}
+
+\begin{theorem}\label{exact}
+For $s\ge n^2$ and $s\log s=o(D)$, exact membership in $\Y_{n,s}$ has minimum circuit treewidth and minimum circuit pathwidth both $\Theta(s\log s)$. In particular the two minima at $s=n^2$ are $\Theta(n^2\log n)$. For exact membership the exponent in Theorem~\ref{prefix}(1) is asymptotically sharp.
+\end{theorem}
+\begin{proof}
+Set $t=\ceil{\log s}$ and $M=(t+9)s$. By Lemma~\ref{count} we can take this $M=o(D)$. Theorem~\ref{main} applies with $k=2$ eventually. Lemma~\ref{trie} gives pathwidth at most $2(t+9)s+5$, and every path decomposition is a tree decomposition. Both sets of feasible integer widths have least elements. Finally the support has at most $2^M$ ones, bounding both rank and cover number at every cut, and $M=(1+o(1))S$.
+\end{proof}
+The upper construction concerns the exact set. Theorem~\ref{main} does not supply an upper bound for each larger admissible set.
+
+\section{Formal verification and limitations}
+The accompanying Lean 4 development represents the inner circuit as a sequence of binary instructions and the reader by two predecessor functions with a strict depth decrease at gates. A bijection joins table positions to all nonfixed sources. Bags form a finite partial order with a greatest element and linearly ordered ancestor sets. Each nonroot bag has a unique least strict ancestor, its parent. The occurrences of a vertex extend to a highest occurrence without gaps. Conversely, rooting an ordinary tree decomposition gives these data. A path is rooted at an endpoint.
+
+Theorem~\ref{main} is \texttt{Research.DensityMain.density}. The companion declaration \texttt{tradeoff} gives~\eqref{trade} with denominators cleared. The proof uses products of rational completion counts instead of logarithms. It transports a compatible pattern across a separator by splicing runs with a common record. The prefix development proves~\eqref{prefixfinite} and~\eqref{fraction} in \texttt{PrefixMain.sharp} and \texttt{PrefixMain.fraction}. Theorems \texttt{rank} and \texttt{cover} there justify the transfer from triangular order. The exact application combines finite inequalities, with the square case also proved directly in \texttt{MinimumWidth} and \texttt{MinimumPath}. The companion guide distinguishes these kernel statements from the asymptotic deductions, counterexamples and interpretations in the text.
+
+The bound permits unrestricted decision size. The explicit upper construction may use very many gates. The separator example concerns a fixed split and leaves the best constants for MCSP open. A further question is the optimal dependence on a vanishing deficit. These results give no separation of complexity classes.
+
+\paragraph{Research disclosure.}
+OpenAI Codex assisted with research, mathematical and Lean proofs, adversarial checks, literature comparison and drafting. These checks do not constitute independent human peer review.
+\par\smallskip\noindent{\small \copyright\ 2026 James W. E. Kavanagh. Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\input{references.tex}
+\end{document}

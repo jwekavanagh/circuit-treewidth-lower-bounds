@@ -1,0 +1,768 @@
+{
+  "toolchain": "Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "axioms": {
+    "Research.B2.Circuit.eval_specialize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.Circuit.cost_specialize": [
+      "Classical.choice",
+      "propext"
+    ],
+    "Research.B2.Witness.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.MCSP.restrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.B2.Circuit.eval_xorOutput": [
+      "propext"
+    ],
+    "Research.B2.Circuit.cost_xorOutput": [
+      "propext"
+    ],
+    "Research.B2.Circuit.bypass_head": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.readyMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.addGate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.refEval": [],
+    "Research.DiagramCount.collect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.pad": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.exactDiagram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.rigid": [],
+    "Research.DiagramCount.nameReady": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.labelings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.diagramCard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.factorialBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.leadingCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DiagramCount.bitCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.chargeStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.triangleSelect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.matchingTriangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.matchingCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.joinInj": [
+      "propext"
+    ],
+    "Research.OrderedWidth.joinSelf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.readJoin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.pathAppend": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.nondetWidth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.weightedWidth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.triangularWidth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.OrderedWidth.matchingFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.mixed_fork": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.upper_triangle_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.accepting_record": [],
+    "Research.SeparatorRank.surplus_charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.TerminalTree.pack_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.spliceEval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.spliceRecord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.recordRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.separatorRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.closedUnion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.branchEdge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.balancedUnion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.balancedBag": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.closedSeparator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SeparatorRank.Net.balancedRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.WidthTransfer.matchingRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.WidthTransfer.yes_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.WidthTransfer.exactNondet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.WidthTransfer.exactWeighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.WidthTransfer.exactTree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.WidthTransfer.information": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.start": [
+      "propext"
+    ],
+    "Research.LookupBank.Store.keep": [
+      "propext"
+    ],
+    "Research.LookupBank.Store.constant": [
+      "propext"
+    ],
+    "Research.LookupBank.Store.gate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.Store.finish": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.Store.bulk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.Store.decoder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.Store.words": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.Store.disjoin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.Store.pack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.physical": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.readBit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.recover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LookupBank.payload": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.toggle": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.orthogonal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.moment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.splitAll": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.child": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.refineBuckets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.ParitySplit.family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PackedWidth.tree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PackedWidth.nondet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PackedWidth.weighted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SquareCap.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SquareCap.rounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SquareCap.scales": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SquareCap.parameters": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SquareWidth.largeCut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.SquareWidth.treeLower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PathStep.previous": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PathStep.latest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PathStep.through": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PathStep.extend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PathStep.capacity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.keep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.initial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.oldInput": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.labelStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.attach": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.newInput": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.read": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.constant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.LiveWires.compute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.term": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.accumulate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.transition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.decode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.run": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.TrieStep.decideList": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumWidth.fromTrie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumWidth.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumWidth.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumWidth.logSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumWidth.theta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumPath.fromTrie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumPath.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumPath.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumPath.logSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.MinimumPath.theta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Exchange.separated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Exchange.checkBit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Exchange.prefixOK": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.Exchange.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityMean.mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityStep.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityStep.step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityCut.inject": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityCut.rectangle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityPieces.divide": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityPieces.combine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityPieces.pieces": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityBound.globalBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityBound.deficit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.FullLookup.realize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.FullLookup.scale": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.HashLoad.half": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.HashLoad.collision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.HashLoad.occupy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.HashLoad.load": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityMain.join": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityMain.blockSize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityMain.tradeoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.DensityMain.density": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixCharge.window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixCharge.fibers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixCharge.charge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixOrder.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixOrder.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixOrder.exceptional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixLoad.second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixLoad.many": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixBank.bank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixBank.active": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixMain.block": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixMain.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixMain.fraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixMain.rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Research.PrefixMain.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

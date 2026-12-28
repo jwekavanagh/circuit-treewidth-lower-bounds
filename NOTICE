@@ -1,0 +1,22 @@
+Circuit Treewidth Lower Bounds for Recognizing Low-Complexity Boolean Functions
+Copyright 2026 James W. E. Kavanagh
+
+This verification package includes and adapts code from
+Randomized Circuit Lower Bounds for Dense MCSP
+Copyright 2026 James W. E. Kavanagh
+https://github.com/jwekavanagh/randomized-mcsp-circuit-lower-bounds
+
+B2, DiagramCount, and LookupBank are reused. The modified fetch.py requests only imported Mathlib modules and their dependencies. The Lake configuration
+has updated package metadata. Changes to replay.py and Audit.lean cover
+the expanded proof inventory and imports. The separator definitions and bag
+lemmas have been extracted from SeparatorRank into DensityNet. Third-party works retain their own terms.
+
+The Lean development, scripts, build configuration, verification data and
+supporting documentation are licensed under the Apache License, Version 2.0.
+See LICENSE.
+
+Recognition.pdf, Recognition.tex and references.tex are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Attribute the manuscript to James W. E. Kavanagh, identify the title and
+version, link to the license and indicate changes.
