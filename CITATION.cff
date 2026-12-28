@@ -12,12 +12,17 @@ keywords:
   - minimum circuit size problem
   - pathwidth
   - Lean 4
+repository-code: "https://github.com/jwekavanagh/circuit-treewidth-lower-bounds"
+url: "https://github.com/jwekavanagh/circuit-treewidth-lower-bounds/releases/tag/v1.0.0"
 preferred-citation:
   type: unpublished
-  license: CC-BY-4.0
   title: "Circuit Treewidth Lower Bounds for Recognizing Low-Complexity Boolean Functions"
   authors:
     - family-names: Kavanagh
       given-names: James W. E.
   year: 2026
-  notes: "Preprint version 1.0.0"
+  notes: "alphaXiv preprint"
+  license: CC-BY-4.0
+  url: "https://www.alphaxiv.org/abs/2612.circuit-treewidth-lower-bounds"
+  version: "1.0.0"
+  doi: "10.83249/4z4e-wp93"

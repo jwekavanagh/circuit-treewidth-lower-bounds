@@ -2,6 +2,8 @@
 
 James W. E. Kavanagh · preprint and verification package · version 1.0.0
 
+[alphaXiv preprint](https://www.alphaxiv.org/abs/2612.circuit-treewidth-lower-bounds) · [DOI: 10.83249/4z4e-wp93](https://doi.org/10.83249/4z4e-wp93) · [Citation](#citation)
+
 [Paper](Recognition.pdf) · [TeX](Recognition.tex) · [Bibliography](references.tex) · [Results](reference/results.json)
 
 A finite binary circuit reads D = 2ⁿ bits, one shared raw source per position. The graph consists of source and gate vertices with undirected operand edges. The reader accepts a set A containing every truth table realizable by at most s gates. All 16 binary masks are allowed, with repeated pins, free constants, unrestricted fan-out and one unsigned selected output. Reader size is unrestricted.
@@ -52,10 +54,26 @@ Namespaces below are under Research. Start in [DensityMain](Research/Circuits/De
 
 The target statements are finite. The conversion to asymptotic notation, rounding to real δ and ε, the free-prefix and product counterexamples, the ordinary tree interpretation, comparisons with literature and publication judgments are outside the kernel statements. Neither the finite statements nor the review establish priority. A clean replay is evidence for the supplied Lean definitions. Human review of the correspondence remains important.
 
+## Citation
+
+Cite the preprint for the mathematical results. For the verification software, see [CITATION.cff](CITATION.cff).
+
+```bibtex
+@misc{kavanagh2026treewidth,
+  author = {Kavanagh, James W. E.},
+  title = {{Circuit Treewidth Lower Bounds for Recognizing Low-Complexity Boolean Functions}},
+  year = {2026},
+  publisher = {alphaXiv},
+  note = {Preprint},
+  doi = {10.83249/4z4e-wp93},
+  url = {https://www.alphaxiv.org/abs/2612.circuit-treewidth-lower-bounds}
+}
+```
+
 ## Licensing
 
 The Lean development, scripts and build configuration are licensed under [Apache 2.0](LICENSE). The paper and its TeX sources are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE) for attribution.
 
 ## Provenance
 
-The exact-membership and separator material extends an earlier internal draft. The three sources B2, DiagramCount and LookupBank and the verification infrastructure have antecedents in the author's dense MCSP release. See [NOTICE](NOTICE). The paper credits the ordered-width method of Hongmin Li. OpenAI Codex assisted with mathematical research, proof development, automated adversarial checks, literature assessment and writing. No submission or peer review is implied.
+The exact-membership and separator material extends an earlier internal draft. The three sources B2, DiagramCount and LookupBank and the verification infrastructure have antecedents in the author's dense MCSP release. See [NOTICE](NOTICE). The paper credits the ordered-width method of Hongmin Li. OpenAI Codex assisted with mathematical research, proof development, automated adversarial checks, literature assessment and writing. The alphaXiv preprint does not imply peer review.
