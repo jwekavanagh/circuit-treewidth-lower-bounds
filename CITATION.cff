@@ -15,12 +15,16 @@ keywords:
 repository-code: "https://github.com/jwekavanagh/circuit-treewidth-lower-bounds"
 url: "https://github.com/jwekavanagh/circuit-treewidth-lower-bounds/releases/tag/v1.0.0"
 preferred-citation:
-  type: unpublished
+  type: generic
+  status: preprint
   title: "Circuit Treewidth Lower Bounds for Recognizing Low-Complexity Boolean Functions"
   authors:
     - family-names: Kavanagh
       given-names: James W. E.
   year: 2026
+  date-released: "2026-12-28"
+  publisher:
+    name: alphaXiv
   notes: "alphaXiv preprint"
   license: CC-BY-4.0
   url: "https://www.alphaxiv.org/abs/2612.circuit-treewidth-lower-bounds"
